@@ -1,0 +1,7 @@
+Host pqc-lab
+    HostName lab-server.example.invalid
+    User labuser
+    KexAlgorithms mlkem768x25519-sha256
+    IdentitiesOnly yes
+    IdentityFile ~/.ssh/id_pqc_lab
+    StrictHostKeyChecking yes

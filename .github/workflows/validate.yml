@@ -1,0 +1,17 @@
+name: Validate PQC Labs
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container:
+      image: ubuntu:25.10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSSL 3.5 and dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates openssl python3 bash coreutils
+      - name: Validate all cryptography labs
+        run: bash tests/validate.sh

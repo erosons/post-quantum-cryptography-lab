@@ -1,0 +1,16 @@
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.sig
+*.bin
+*.pub
+id_*
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+lab-output/
+results/
